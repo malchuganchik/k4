@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("farmers-list");
 
-    fetch("../data/farmers.json")
+    fetch("./data/farmers.json")
         .then(res => res.json())
         .then(farmers => {
             farmers.forEach(farmer => {
@@ -23,8 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
 
                     <div class="farmer-card__side-decor">
-                        <div class="farmer-card__photo">
-                            <img src="../${farmer.image}" alt="${farmer.name}">
+                            <div class="farmer-card__photo">
+                            <img src="./${farmer.image}" alt="${farmer.name}">
                         </div>
                     </div>
                 `;

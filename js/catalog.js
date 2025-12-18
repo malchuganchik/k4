@@ -19,8 +19,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   let products = [];
 
   try {
-    const res = await fetch('../data/products.json');
-    products = await res.json();
+  const res = await fetch('./data/products.json');
+  products = await res.json();
     
     // Проверка URL параметра поиска перед рендером
     const urlParams = new URLSearchParams(window.location.search);
@@ -87,8 +87,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     list.forEach(p => {
       const card = document.createElement('div');
       card.className = 'product-card';
-      const inSeason = isProductInSeason(p);
-      const imageSrc = '../' + p.image;
+  const inSeason = isProductInSeason(p);
+  const imageSrc = './' + p.image;
 
       card.innerHTML = `
         <img src="${imageSrc}" alt="${p.name}" class="product-card__img">
@@ -145,12 +145,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const product = products.find(p => p.id == id);
     if (!product) return;
 
-    const cart = getCart();
+  const cart = getCart();
     const existing = cart.find(item => item.id == product.id);
     if (existing) {
       existing.quantity = (existing.quantity || 1) + 1;
-    } else {
-      cart.push({ id: product.id, name: product.name, price: product.price, image: '../' + product.image, quantity: 1 });
+      } else {
+      cart.push({ id: product.id, name: product.name, price: product.price, image: './' + product.image, quantity: 1 });
     }
     saveCart(cart);
   }

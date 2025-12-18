@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const addToCartBtn = document.getElementById('add-to-cart');
 
-    fetch('../data/products.json')
+    fetch('./data/products.json')
     .then(res => res.json())
     .then(products => {
         // если id не передан в URL, берём первый товар как дефолт
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Заполняем данные товара
-        img.src = "../" + product.image;
+    img.src = "./" + product.image;
         nameEl.textContent = product.name;
         priceEl.textContent = product.price + '₽';
         seasonEl.textContent = isProductInSeason(product) ? 'Да' : 'Нет';
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     id: product.id,
                     name: product.name,
                     price: product.price,
-                    image: "../" + product.image,
+                    image: "./" + product.image,
                     quantity: 1
                 });
             }

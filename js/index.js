@@ -16,7 +16,7 @@ function isProductInSeason(product) {
 
 document.addEventListener("DOMContentLoaded", () => {
     // Загрузка популярных товаров
-    fetch("../data/products.json")
+    fetch("./data/products.json")
         .then(res => res.json())
         .then(products => {
             const container = document.querySelector(".products__grid");
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const seasonClass = inSeason 
                     ? "product-card__season" 
                     : "product-card__season product-card__season--placeholder";
-                const imageSrc = "../" + product.image;
+                const imageSrc = "./" + product.image;
 
                 card.innerHTML = `
                     <img src="${imageSrc}" alt="${product.name}" class="product-card__img">
